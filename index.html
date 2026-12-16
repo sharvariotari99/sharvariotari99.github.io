@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sharvari Otari · Java Backend Engineer</title>
+  <meta name="description" content="Senior Software Engineer building Java and Spring Boot microservices, multi-tenant platforms and integrations on AWS, mainly in healthcare. Based in Mississauga, Ontario.">
+  <meta property="og:title" content="Sharvari Otari · Java Backend Engineer">
+  <meta property="og:description" content="Spring Boot microservices, multi-tenant SaaS, Keycloak SSO and AWS. Projects, experience and resume.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sharvariotari99.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e3a5f'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3ESO%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav class="nav" aria-label="Sections">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">Sharvari Otari</a>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wrap">
+      <p class="eyebrow">Senior Software Engineer · Java Backend</p>
+      <h1>Sharvari Otari</h1>
+      <p class="lead">
+        I build backend systems with <strong>Java, Spring Boot and microservices</strong>: multi-tenant
+        platforms, secure REST APIs and third-party integrations, mostly for healthcare, running on AWS.
+      </p>
+      <p class="location">Mississauga, Ontario, Canada</p>
+      <div class="actions">
+        <a class="btn primary" href="assets/Sharvari_Otari_Resume.pdf" download>Download resume</a>
+        <a class="btn" href="mailto:sharvariotari99@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/sharvari-otari-159a46200/" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/sharvariotari99" rel="noopener">GitHub</a>
+      </div>
+
+      <ul class="stats" aria-label="Highlights">
+        <li><span class="num">4 yrs</span><span class="label">building Java backends</span></li>
+        <li><span class="num">12</span><span class="label">healthcare facilities on one multi-tenant platform</span></li>
+        <li><span class="num">3 s → 400 ms</span><span class="label">API response time after tuning</span></li>
+        <li><span class="num">30,000+</span><span class="label">patients on a queue-based data pipeline</span></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="projects" class="section">
+      <div class="wrap">
+        <h2>Projects</h2>
+        <p class="section-intro">Open-source projects on my GitHub. Each one runs with a single
+          <code>docker compose up</code>, has CI, and is covered by automated tests.</p>
+
+        <div class="cards">
+          <article class="card">
+            <h3>GymCloud: Multi-tenant SaaS with Keycloak SSO</h3>
+            <p class="problem">One backend serving many gym chains, where no company can see another's data
+              and branch staff only see their own branch.</p>
+            <ul>
+              <li><strong>Schema-per-tenant</strong> PostgreSQL with Hibernate multi-tenancy; new tenants are
+                provisioned at runtime with Flyway, no restart.</li>
+              <li><strong>Keycloak SSO</strong>: tenant and branch claims come from admin-only user attributes;
+                tokens are checked for signature, issuer and audience.</li>
+              <li><strong>Branch-level scoping</strong> enforced once in the transaction manager, plus a
+                field-level <strong>audit trail</strong> that masks personal data.</li>
+              <li>46 tests, including integration tests on real PostgreSQL with Testcontainers.</li>
+            </ul>
+            <ul class="tags" aria-label="Tech">
+              <li>Java 21</li><li>Spring Boot 3</li><li>Spring Security</li><li>Keycloak</li>
+              <li>Hibernate 6</li><li>PostgreSQL</li><li>Flyway</li><li>Testcontainers</li>
+            </ul>
+            <a class="card-link" href="https://github.com/sharvariotari99/gymcloud-multitenant-saas" rel="noopener">View code and architecture →</a>
+          </article>
+
+          <article class="card">
+            <h3>Clinic Microservices: Spring Cloud and RabbitMQ</h3>
+            <p class="problem">A complete microservice architecture for patient and appointment management
+              that stays reliable when a service goes down.</p>
+            <ul>
+              <li><strong>Spring Cloud Gateway</strong> and <strong>Eureka</strong> service discovery in front of
+                two services, each with its own database.</li>
+              <li>REST calls between services through OpenFeign, protected by a <strong>Resilience4j circuit
+                breaker</strong> that fails fast (~30 ms) when a dependency is down.</li>
+              <li><strong>RabbitMQ</strong> events published only after commit, with retries, a dead-letter queue
+                and an idempotent consumer.</li>
+              <li>Double booking blocked at the database level; request IDs traced across every service.</li>
+            </ul>
+            <ul class="tags" aria-label="Tech">
+              <li>Spring Cloud Gateway</li><li>Eureka</li><li>OpenFeign</li><li>Resilience4j</li>
+              <li>RabbitMQ</li><li>PostgreSQL</li><li>Docker</li>
+            </ul>
+            <a class="card-link" href="https://github.com/sharvariotari99/clinic-microservices" rel="noopener">View code and architecture →</a>
+          </article>
+
+          <article class="card">
+            <h3>Voice Calling Service: Twilio and RingCentral</h3>
+            <p class="problem">Click-to-call for a CRM: ring the agent first, then connect the customer, through
+              either provider behind one API.</p>
+            <ul>
+              <li><strong>Pluggable providers</strong> (strategy pattern) for Twilio, RingCentral RingOut and a
+                simulator for local runs.</li>
+              <li>Twilio webhooks verified by <strong>HMAC signature</strong>; RingCentral JWT auth with token
+                caching and status polling.</li>
+              <li>Live call status pushed to the browser with <strong>Server-Sent Events</strong>; a forward-only
+                state machine handles late or duplicate callbacks.</li>
+              <li>Call records, durations and recordings stored in PostgreSQL; 50 tests.</li>
+            </ul>
+            <ul class="tags" aria-label="Tech">
+              <li>Spring Boot 3</li><li>Twilio</li><li>RingCentral</li><li>SSE</li>
+              <li>PostgreSQL</li><li>Flyway</li><li>Docker</li>
+            </ul>
+            <a class="card-link" href="https://github.com/sharvariotari99/voice-calling-service" rel="noopener">View code and architecture →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section alt">
+      <div class="wrap">
+        <h2>Experience</h2>
+
+        <div class="job">
+          <div class="job-head">
+            <h3>Thinkitive Technologies</h3>
+            <span class="when">Apr 2024 – Present</span>
+          </div>
+          <p class="role">Software Engineer → Senior Software Engineer (promoted May 2025)</p>
+          <p>I lead backend development on enterprise healthcare products: requirements, architecture, data
+            models, APIs, testing and production releases. I also mentor junior developers and take part in on-call support.</p>
+
+          <div class="client">
+            <div class="job-head">
+              <h4>Nemicare: multi-tenant healthcare platform (CRM, LTC, HRMS)</h4>
+              <span class="when">Jan 2026 – Present</span>
+            </div>
+            <ul>
+              <li>Designed schema-per-tenant isolation and tenant routing, onboarding 12 healthcare facilities on shared infrastructure.</li>
+              <li>Owned Keycloak identity: realms, clients, role-based access control and JWT validation at the gateway and services.</li>
+              <li>Cut API response times from ~3 s to ~400 ms and report queries from ~1 min to 3–4 s.</li>
+              <li>Integrated RingCentral calling and recording; built audit logging with before/after values.</li>
+            </ul>
+          </div>
+
+          <div class="client">
+            <div class="job-head">
+              <h4>Unity Health360: remote patient monitoring</h4>
+              <span class="when">May 2025 – Mar 2026</span>
+            </div>
+            <ul>
+              <li>Built a device-data sync pipeline for 30,000+ patients on AWS SQS and Lambda, with retries and dead-letter handling.</li>
+              <li>Upgraded Java 17 to 21 with virtual threads; ran the Spring Boot 3 Jakarta migration.</li>
+              <li>Added real-time vitals alerts over WebSockets; integrated Twilio, Stripe and Firebase.</li>
+            </ul>
+          </div>
+
+          <div class="client">
+            <div class="job-head">
+              <h4>Cinch-EHR: electronic health records</h4>
+              <span class="when">Oct 2024 – May 2025</span>
+            </div>
+            <ul>
+              <li>Converted the application from single-tenant to schema-per-tenant, including the legacy data migration.</li>
+              <li>Led upgrades from Java 11 to 14 to 17 and from Spring Boot 2 to 3.</li>
+              <li>Added Twilio reminders, two-way patient messaging and Stripe co-pay collection.</li>
+            </ul>
+          </div>
+
+          <div class="client">
+            <div class="job-head">
+              <h4>Optimind: EHR and claims processing</h4>
+              <span class="when">Apr 2024 – Sep 2024</span>
+            </div>
+            <ul>
+              <li>Integrated the Waystar clearinghouse for claims, eligibility, claim status and remittance.</li>
+              <li>Built CMS-1500 claim generation and charting APIs using ICD-10 and CPT coding.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-head">
+            <h3>Cashapona Technologies</h3>
+            <span class="when">Jan 2023 – Apr 2024</span>
+          </div>
+          <p class="role">Java Backend Developer</p>
+          <ul>
+            <li>Built Spring Boot REST APIs for health-insurance policy, claims and member workflows.</li>
+            <li>Worked on PDS Galaxy (accounts receivable) and The Well Fund (insurance document collection).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="wrap">
+        <h2>Skills</h2>
+        <dl class="skills">
+          <div><dt>Languages</dt><dd>Java 11–21, SQL</dd></div>
+          <div><dt>Frameworks</dt><dd>Spring Boot 3, Spring Security, Spring Data JPA, Hibernate 6, Spring Cloud Gateway</dd></div>
+          <div><dt>Architecture</dt><dd>Microservices, event-driven design, multi-tenancy, REST and OpenAPI, asynchronous processing</dd></div>
+          <div><dt>Security</dt><dd>Keycloak, OAuth2 / OIDC, JWT, role-based access control</dd></div>
+          <div><dt>Messaging</dt><dd>RabbitMQ, AWS SQS</dd></div>
+          <div><dt>Cloud and DevOps</dt><dd>AWS (EC2, ECS, S3, RDS, SES, SQS, Lambda), Docker, Jenkins, GitHub Actions, CI/CD</dd></div>
+          <div><dt>Databases</dt><dd>PostgreSQL, MySQL, MongoDB, Flyway, indexing and query tuning</dd></div>
+          <div><dt>Testing</dt><dd>JUnit 5, Mockito, Testcontainers, Postman</dd></div>
+          <div><dt>Integrations</dt><dd>Twilio, RingCentral, Stripe, Firebase, Waystar</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="education" class="section alt">
+      <div class="wrap two-col">
+        <div>
+          <h2>Education</h2>
+          <ul class="plain">
+            <li><strong>M.Sc. Physics</strong>, Savitribai Phule Pune University, 2022</li>
+            <li><strong>B.Sc. Physics</strong>, Modern College of Arts, Science and Commerce, Pune, 2020</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Certifications</h2>
+          <ul class="plain">
+            <li>Certified Java Full Stack Developer, The Kiran Academy</li>
+            <li>SQL (Intermediate), HackerRank</li>
+            <li>Java Skill Assessment, LinkedIn</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <div class="wrap">
+        <h2>Let's talk</h2>
+        <p>I'm looking for a backend Java role building Spring Boot microservices and REST APIs on AWS.</p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:sharvariotari99@gmail.com">sharvariotari99@gmail.com</a>
+          <a class="btn" href="https://www.linkedin.com/in/sharvari-otari-159a46200/" rel="noopener">LinkedIn</a>
+          <a class="btn" href="assets/Sharvari_Otari_Resume.pdf" download>Resume (PDF)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">© 2026 Sharvari Otari</div>
+  </footer>
+</body>
+</html>
