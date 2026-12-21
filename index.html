@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,58 +9,345 @@
   <meta property="og:description" content="Spring Boot microservices, multi-tenant SaaS, Keycloak SSO and AWS. Projects, experience and resume.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sharvariotari99.github.io/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e3a5f'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3ESO%3C/text%3E%3C/svg%3E">
+  <meta property="og:image" content="https://sharvariotari99.github.io/assets/sharvari-portrait.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d9488'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3ESO%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      document.documentElement.classList.add('js');
+    })();
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.550h.05c.53-1 1.830-2.050 3.770-2.050 4.030 0 4.780 2.650 4.780 6.100V21h-4v-4.950c0-1.180-.020-2.700-1.650-2.700-1.650 0-1.900 1.290-1.900 2.620V21h-4V9.750Z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.770 0c2.2-1.49 3.170-1.18 3.170-1.18.63 1.590.23 2.760.11 3.050.74.81 1.19 1.840 1.19 3.100 0 4.430-2.700 5.400-5.270 5.690.41.36.78 1.060.78 2.140v3.170c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 6.5h18v11H3zM3.5 7l8.5 6.5L20.5 7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M4.5 19.5h15"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M7 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9a4.75 4.75 0 0 1-.5 9.5H7Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-13M4.5 12c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8"/></g></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 3v5m6-5v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0V8ZM12 17v4"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18"/></g></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5 2.5 9Z"/><path d="M6.5 11v4.5c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3V11M21.5 9v5"/></g></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+  </svg>
+
   <nav class="nav" aria-label="Sections">
     <div class="wrap nav-inner">
-      <a class="brand" href="#top">Sharvari Otari</a>
+      <a class="brand" href="#top"><span class="brand-mark">SO</span>Sharvari Otari</a>
       <div class="nav-links">
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
         <a href="#skills">Skills</a>
+        <a href="#journey">Journey</a>
+        <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
       </div>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme">
+        <svg class="ic sun"><use href="#i-sun"/></svg>
+        <svg class="ic moon"><use href="#i-moon"/></svg>
+      </button>
     </div>
   </nav>
 
   <header class="hero" id="top">
-    <div class="wrap">
-      <p class="eyebrow">Senior Software Engineer · Java Backend</p>
-      <h1>Sharvari Otari</h1>
-      <p class="lead">
-        I build backend systems with <strong>Java, Spring Boot and microservices</strong>: multi-tenant
-        platforms, secure REST APIs and third-party integrations, mostly for healthcare, running on AWS.
-      </p>
-      <p class="location">Mississauga, Ontario, Canada</p>
-      <div class="actions">
-        <a class="btn primary" href="assets/Sharvari_Otari_Resume.pdf" download>Download resume</a>
-        <a class="btn" href="mailto:sharvariotari99@gmail.com">Email me</a>
-        <a class="btn" href="https://www.linkedin.com/in/sharvari-otari-159a46200/" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/sharvariotari99" rel="noopener">GitHub</a>
+    <div class="wrap hero-grid">
+      <ul class="hero-social" aria-label="Profiles">
+        <li><a href="https://www.linkedin.com/in/sharvari-otari-159a46200/" rel="noopener" aria-label="LinkedIn"><svg class="ic"><use href="#i-linkedin"/></svg></a></li>
+        <li><a href="https://github.com/sharvariotari99" rel="noopener" aria-label="GitHub"><svg class="ic"><use href="#i-github"/></svg></a></li>
+        <li><a href="mailto:sharvariotari99@gmail.com" aria-label="Email"><svg class="ic"><use href="#i-mail"/></svg></a></li>
+      </ul>
+
+      <div class="hero-text reveal">
+        <p class="hello">Hello, I'm</p>
+        <h1>Sharvari Otari</h1>
+        <p class="role-line">Senior Software Engineer · <span>Java Backend</span></p>
+        <p class="lead">
+          I build backend systems with <strong>Java, Spring Boot and microservices</strong>: multi-tenant
+          platforms, secure REST APIs and third-party integrations, mostly for healthcare, running on AWS.
+        </p>
+        <p class="location"><svg class="ic"><use href="#i-pin"/></svg>Mississauga, Ontario, Canada</p>
+        <div class="actions">
+          <a class="btn primary" href="#contact">Contact me <svg class="ic"><use href="#i-send"/></svg></a>
+          <a class="btn ghost" href="assets/Sharvari_Otari_Resume.pdf" download>Resume <svg class="ic"><use href="#i-download"/></svg></a>
+        </div>
       </div>
 
-      <ul class="stats" aria-label="Highlights">
-        <li><span class="num">4 yrs</span><span class="label">building Java backends</span></li>
-        <li><span class="num">12</span><span class="label">healthcare facilities on one multi-tenant platform</span></li>
-        <li><span class="num">3 s → 400 ms</span><span class="label">API response time after tuning</span></li>
-        <li><span class="num">30,000+</span><span class="label">patients on a queue-based data pipeline</span></li>
-      </ul>
+      <div class="hero-photo reveal">
+        <div class="blob">
+          <img src="assets/sharvari-portrait.jpg" width="640" height="800" alt="Portrait of Sharvari Otari">
+        </div>
+        <div class="badge badge-a"><strong>4 yrs</strong><span>Java backends</span></div>
+        <div class="badge badge-b"><strong>Spring Boot 3</strong><span>Java 21 · AWS</span></div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <a class="scroll-down" href="#about"><span class="mouse" aria-hidden="true"></span>Scroll down</a>
     </div>
   </header>
 
   <main id="main">
-    <section id="projects" class="section">
+    <section id="about" class="section">
       <div class="wrap">
-        <h2>Projects</h2>
-        <p class="section-intro">Open-source projects on my GitHub. Each one runs with a single
-          <code>docker compose up</code>, has CI, and is covered by automated tests.</p>
+        <div class="section-head reveal">
+          <h2>About Me</h2>
+          <p>A short introduction</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-photo reveal">
+            <img src="assets/sharvari-outdoor.jpg" width="640" height="800" loading="lazy" alt="Sharvari Otari outdoors">
+          </div>
+          <div class="about-text reveal">
+            <p>
+              I'm a backend engineer with four years of building Java services, most of them for healthcare
+              products. I lead work from requirements and data models to APIs, tests and production releases,
+              and I mentor junior developers along the way.
+            </p>
+            <p>
+              My focus is systems that stay correct and fast as they grow: tenant isolation, secure identity
+              with Keycloak, reliable messaging and query tuning that turns seconds into milliseconds.
+            </p>
+            <ul class="stats" aria-label="Highlights">
+              <li><span class="num">12</span><span class="label">healthcare facilities on one multi-tenant platform</span></li>
+              <li><span class="num">3 s → 400 ms</span><span class="label">API response time after tuning</span></li>
+              <li><span class="num">30,000+</span><span class="label">patients on a queue-based data pipeline</span></li>
+            </ul>
+            <a class="btn primary" href="assets/Sharvari_Otari_Resume.pdf" download>Download resume <svg class="ic"><use href="#i-download"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section alt">
+      <div class="wrap narrow">
+        <div class="section-head reveal">
+          <h2>Skills</h2>
+          <p>What I work with every day</p>
+        </div>
+
+        <div class="skill-groups">
+          <details class="skill-group reveal" open>
+            <summary>
+              <span class="sg-icon"><svg class="ic"><use href="#i-code"/></svg></span>
+              <span class="sg-title"><strong>Backend development</strong><small>Java 11–21, SQL</small></span>
+              <svg class="ic chev"><use href="#i-chevron"/></svg>
+            </summary>
+            <ul class="chips">
+              <li>Java 21</li><li>Spring Boot 3</li><li>Spring Security</li><li>Spring Data JPA</li>
+              <li>Hibernate 6</li><li>Spring Cloud Gateway</li><li>REST &amp; OpenAPI</li><li>SQL</li>
+            </ul>
+          </details>
+
+          <details class="skill-group reveal" open>
+            <summary>
+              <span class="sg-icon"><svg class="ic"><use href="#i-layers"/></svg></span>
+              <span class="sg-title"><strong>Architecture &amp; messaging</strong><small>Designing for scale and failure</small></span>
+              <svg class="ic chev"><use href="#i-chevron"/></svg>
+            </summary>
+            <ul class="chips">
+              <li>Microservices</li><li>Event-driven design</li><li>Multi-tenancy</li><li>Asynchronous processing</li>
+              <li>RabbitMQ</li><li>AWS SQS</li><li>Resilience4j</li><li>Eureka</li>
+            </ul>
+          </details>
+
+          <details class="skill-group reveal" open>
+            <summary>
+              <span class="sg-icon"><svg class="ic"><use href="#i-shield"/></svg></span>
+              <span class="sg-title"><strong>Security &amp; identity</strong><small>Access that is right by default</small></span>
+              <svg class="ic chev"><use href="#i-chevron"/></svg>
+            </summary>
+            <ul class="chips">
+              <li>Keycloak</li><li>OAuth2 / OIDC</li><li>JWT</li><li>Role-based access control</li><li>Audit logging</li>
+            </ul>
+          </details>
+
+          <details class="skill-group reveal" open>
+            <summary>
+              <span class="sg-icon"><svg class="ic"><use href="#i-cloud"/></svg></span>
+              <span class="sg-title"><strong>Cloud &amp; DevOps</strong><small>Shipping and running it</small></span>
+              <svg class="ic chev"><use href="#i-chevron"/></svg>
+            </summary>
+            <ul class="chips">
+              <li>AWS EC2</li><li>ECS</li><li>S3</li><li>RDS</li><li>SES</li><li>SQS</li><li>Lambda</li>
+              <li>Docker</li><li>Jenkins</li><li>GitHub Actions</li><li>CI/CD</li>
+            </ul>
+          </details>
+
+          <details class="skill-group reveal" open>
+            <summary>
+              <span class="sg-icon"><svg class="ic"><use href="#i-db"/></svg></span>
+              <span class="sg-title"><strong>Data &amp; testing</strong><small>Fast queries, trusted code</small></span>
+              <svg class="ic chev"><use href="#i-chevron"/></svg>
+            </summary>
+            <ul class="chips">
+              <li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Flyway</li><li>Indexing &amp; query tuning</li>
+              <li>JUnit 5</li><li>Mockito</li><li>Testcontainers</li><li>Postman</li>
+            </ul>
+          </details>
+
+          <details class="skill-group reveal" open>
+            <summary>
+              <span class="sg-icon"><svg class="ic"><use href="#i-plug"/></svg></span>
+              <span class="sg-title"><strong>Integrations</strong><small>Payments, calls, claims</small></span>
+              <svg class="ic chev"><use href="#i-chevron"/></svg>
+            </summary>
+            <ul class="chips">
+              <li>Twilio</li><li>RingCentral</li><li>Stripe</li><li>Firebase</li><li>Waystar</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey" class="section">
+      <div class="wrap narrow">
+        <div class="section-head reveal">
+          <h2>Journey</h2>
+          <p>Where I've worked and studied</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Journey">
+          <button class="tab active" role="tab" aria-selected="true" aria-controls="tab-work" id="t-work" type="button">
+            <svg class="ic"><use href="#i-briefcase"/></svg>Experience
+          </button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="tab-edu" id="t-edu" type="button" tabindex="-1">
+            <svg class="ic"><use href="#i-cap"/></svg>Education
+          </button>
+        </div>
+
+        <div class="tab-panel" id="tab-work" role="tabpanel" aria-labelledby="t-work">
+          <ol class="timeline">
+            <li class="reveal">
+              <div class="tl-card">
+                <p class="tl-when"><svg class="ic"><use href="#i-cal"/></svg>Apr 2024 – Present</p>
+                <h3>Thinkitive Technologies</h3>
+                <p class="tl-role">Software Engineer → Senior Software Engineer (promoted May 2025)</p>
+                <p>I lead backend development on enterprise healthcare products: requirements, architecture, data
+                  models, APIs, testing and production releases. I also mentor junior developers and take part in on-call support.</p>
+
+                <div class="client">
+                  <h4>Nemicare: multi-tenant healthcare platform (CRM, LTC, HRMS) <span>Jan 2026 – Present</span></h4>
+                  <ul>
+                    <li>Designed schema-per-tenant isolation and tenant routing, onboarding 12 healthcare facilities on shared infrastructure.</li>
+                    <li>Owned Keycloak identity: realms, clients, role-based access control and JWT validation at the gateway and services.</li>
+                    <li>Cut API response times from ~3 s to ~400 ms and report queries from ~1 min to 3–4 s.</li>
+                    <li>Integrated RingCentral calling and recording; built audit logging with before/after values.</li>
+                  </ul>
+                </div>
+                <div class="client">
+                  <h4>Unity Health360: remote patient monitoring <span>May 2025 – Mar 2026</span></h4>
+                  <ul>
+                    <li>Built a device-data sync pipeline for 30,000+ patients on AWS SQS and Lambda, with retries and dead-letter handling.</li>
+                    <li>Upgraded Java 17 to 21 with virtual threads; ran the Spring Boot 3 Jakarta migration.</li>
+                    <li>Added real-time vitals alerts over WebSockets; integrated Twilio, Stripe and Firebase.</li>
+                  </ul>
+                </div>
+                <div class="client">
+                  <h4>Cinch-EHR: electronic health records <span>Oct 2024 – May 2025</span></h4>
+                  <ul>
+                    <li>Converted the application from single-tenant to schema-per-tenant, including the legacy data migration.</li>
+                    <li>Led upgrades from Java 11 to 14 to 17 and from Spring Boot 2 to 3.</li>
+                    <li>Added Twilio reminders, two-way patient messaging and Stripe co-pay collection.</li>
+                  </ul>
+                </div>
+                <div class="client">
+                  <h4>Optimind: EHR and claims processing <span>Apr 2024 – Sep 2024</span></h4>
+                  <ul>
+                    <li>Integrated the Waystar clearinghouse for claims, eligibility, claim status and remittance.</li>
+                    <li>Built CMS-1500 claim generation and charting APIs using ICD-10 and CPT coding.</li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+
+            <li class="reveal">
+              <div class="tl-card">
+                <p class="tl-when"><svg class="ic"><use href="#i-cal"/></svg>Jan 2023 – Apr 2024</p>
+                <h3>Cashapona Technologies</h3>
+                <p class="tl-role">Java Backend Developer</p>
+                <p>I built Spring Boot REST APIs for health-insurance policy, claims and member workflows, turning
+                  requirements into API contracts and data models.</p>
+                <div class="client">
+                  <h4>PDS Galaxy: accounts receivable and revenue-cycle recovery</h4>
+                  <ul>
+                    <li>Built REST APIs for accounts-receivable and revenue-recovery workflows in a monolithic Spring Boot application.</li>
+                    <li>Developed on Java 14 and Java 17, following a layered Controller–Service–DAO design.</li>
+                    <li>Implemented the persistence layer with Hibernate (JPA).</li>
+                  </ul>
+                </div>
+                <div class="client">
+                  <h4>The Well Fund: insurance document collection</h4>
+                  <ul>
+                    <li>Built REST APIs for a digital platform that collects documents for insurance applications.</li>
+                    <li>Worked in a monolithic Spring Boot application on Java 14 and Java 17.</li>
+                    <li>Mapped entities and queries with Hibernate (JPA).</li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="tab-panel" id="tab-edu" role="tabpanel" aria-labelledby="t-edu" hidden>
+          <ol class="timeline">
+            <li>
+              <div class="tl-card">
+                <p class="tl-when"><svg class="ic"><use href="#i-cal"/></svg>2022</p>
+                <h3>M.Sc. Physics</h3>
+                <p class="tl-role">Savitribai Phule Pune University</p>
+              </div>
+            </li>
+            <li>
+              <div class="tl-card">
+                <p class="tl-when"><svg class="ic"><use href="#i-cal"/></svg>2020</p>
+                <h3>B.Sc. Physics</h3>
+                <p class="tl-role">Modern College of Arts, Science and Commerce, Pune</p>
+              </div>
+            </li>
+            <li>
+              <div class="tl-card">
+                <h3>Certifications</h3>
+                <ul>
+                  <li>Certified Java Full Stack Developer, The Kiran Academy</li>
+                  <li>SQL (Intermediate), HackerRank</li>
+                  <li>Java Skill Assessment, LinkedIn</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section alt">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Projects</h2>
+          <p>Open source on my GitHub. Each one runs with a single <code>docker compose up</code>, has CI and automated tests.</p>
+        </div>
 
         <div class="cards">
-          <article class="card">
+          <article class="card reveal">
+            <div class="card-top"><svg class="ic"><use href="#i-shield"/></svg><span>Multi-tenant SaaS</span></div>
             <h3>GymCloud: Multi-tenant SaaS with Keycloak SSO</h3>
             <p class="problem">One backend serving many gym chains, where no company can see another's data
               and branch staff only see their own branch.</p>
@@ -77,10 +364,11 @@
               <li>Java 21</li><li>Spring Boot 3</li><li>Spring Security</li><li>Keycloak</li>
               <li>Hibernate 6</li><li>PostgreSQL</li><li>Flyway</li><li>Testcontainers</li>
             </ul>
-            <a class="card-link" href="https://github.com/sharvariotari99/gymcloud-multitenant-saas" rel="noopener">View code and architecture →</a>
+            <a class="btn small" href="https://github.com/sharvariotari99/gymcloud-multitenant-saas" rel="noopener">View code <svg class="ic"><use href="#i-arrow"/></svg></a>
           </article>
 
-          <article class="card">
+          <article class="card reveal">
+            <div class="card-top"><svg class="ic"><use href="#i-layers"/></svg><span>Microservices</span></div>
             <h3>Clinic Microservices: Spring Cloud and RabbitMQ</h3>
             <p class="problem">A complete microservice architecture for patient and appointment management
               that stays reliable when a service goes down.</p>
@@ -97,10 +385,11 @@
               <li>Spring Cloud Gateway</li><li>Eureka</li><li>OpenFeign</li><li>Resilience4j</li>
               <li>RabbitMQ</li><li>PostgreSQL</li><li>Docker</li>
             </ul>
-            <a class="card-link" href="https://github.com/sharvariotari99/clinic-microservices" rel="noopener">View code and architecture →</a>
+            <a class="btn small" href="https://github.com/sharvariotari99/clinic-microservices" rel="noopener">View code <svg class="ic"><use href="#i-arrow"/></svg></a>
           </article>
 
-          <article class="card">
+          <article class="card reveal">
+            <div class="card-top"><svg class="ic"><use href="#i-plug"/></svg><span>Integrations</span></div>
             <h3>Voice Calling Service: Twilio and RingCentral</h3>
             <p class="problem">Click-to-call for a CRM: ring the agent first, then connect the customer, through
               either provider behind one API.</p>
@@ -117,160 +406,89 @@
               <li>Spring Boot 3</li><li>Twilio</li><li>RingCentral</li><li>SSE</li>
               <li>PostgreSQL</li><li>Flyway</li><li>Docker</li>
             </ul>
-            <a class="card-link" href="https://github.com/sharvariotari99/voice-calling-service" rel="noopener">View code and architecture →</a>
+            <a class="btn small" href="https://github.com/sharvariotari99/voice-calling-service" rel="noopener">View code <svg class="ic"><use href="#i-arrow"/></svg></a>
           </article>
         </div>
-      </div>
-    </section>
 
-    <section id="experience" class="section alt">
-      <div class="wrap">
-        <h2>Experience</h2>
-
-        <div class="job">
-          <div class="job-head">
-            <h3>Thinkitive Technologies</h3>
-            <span class="when">Apr 2024 – Present</span>
+        <div class="cta reveal">
+          <div>
+            <h3>Hiring a backend Java engineer?</h3>
+            <p>I'm looking for a role building Spring Boot microservices and REST APIs on AWS.</p>
+            <a class="btn light" href="#contact">Let's talk <svg class="ic"><use href="#i-send"/></svg></a>
           </div>
-          <p class="role">Software Engineer → Senior Software Engineer (promoted May 2025)</p>
-          <p>I lead backend development on enterprise healthcare products: requirements, architecture, data
-            models, APIs, testing and production releases. I also mentor junior developers and take part in on-call support.</p>
-
-          <div class="client">
-            <div class="job-head">
-              <h4>Nemicare: multi-tenant healthcare platform (CRM, LTC, HRMS)</h4>
-              <span class="when">Jan 2026 – Present</span>
-            </div>
-            <ul>
-              <li>Designed schema-per-tenant isolation and tenant routing, onboarding 12 healthcare facilities on shared infrastructure.</li>
-              <li>Owned Keycloak identity: realms, clients, role-based access control and JWT validation at the gateway and services.</li>
-              <li>Cut API response times from ~3 s to ~400 ms and report queries from ~1 min to 3–4 s.</li>
-              <li>Integrated RingCentral calling and recording; built audit logging with before/after values.</li>
-            </ul>
-          </div>
-
-          <div class="client">
-            <div class="job-head">
-              <h4>Unity Health360: remote patient monitoring</h4>
-              <span class="when">May 2025 – Mar 2026</span>
-            </div>
-            <ul>
-              <li>Built a device-data sync pipeline for 30,000+ patients on AWS SQS and Lambda, with retries and dead-letter handling.</li>
-              <li>Upgraded Java 17 to 21 with virtual threads; ran the Spring Boot 3 Jakarta migration.</li>
-              <li>Added real-time vitals alerts over WebSockets; integrated Twilio, Stripe and Firebase.</li>
-            </ul>
-          </div>
-
-          <div class="client">
-            <div class="job-head">
-              <h4>Cinch-EHR: electronic health records</h4>
-              <span class="when">Oct 2024 – May 2025</span>
-            </div>
-            <ul>
-              <li>Converted the application from single-tenant to schema-per-tenant, including the legacy data migration.</li>
-              <li>Led upgrades from Java 11 to 14 to 17 and from Spring Boot 2 to 3.</li>
-              <li>Added Twilio reminders, two-way patient messaging and Stripe co-pay collection.</li>
-            </ul>
-          </div>
-
-          <div class="client">
-            <div class="job-head">
-              <h4>Optimind: EHR and claims processing</h4>
-              <span class="when">Apr 2024 – Sep 2024</span>
-            </div>
-            <ul>
-              <li>Integrated the Waystar clearinghouse for claims, eligibility, claim status and remittance.</li>
-              <li>Built CMS-1500 claim generation and charting APIs using ICD-10 and CPT coding.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="job">
-          <div class="job-head">
-            <h3>Cashapona Technologies</h3>
-            <span class="when">Jan 2023 – Apr 2024</span>
-          </div>
-          <p class="role">Java Backend Developer</p>
-          <p>I built Spring Boot REST APIs for health-insurance policy, claims and member workflows, turning
-            requirements into API contracts and data models.</p>
-
-          <div class="client">
-            <div class="job-head">
-              <h4>PDS Galaxy: accounts receivable and revenue-cycle recovery</h4>
-            </div>
-            <ul>
-              <li>Built REST APIs for accounts-receivable and revenue-recovery workflows in a monolithic Spring Boot application.</li>
-              <li>Developed on Java 14 and Java 17, following a layered Controller–Service–DAO design.</li>
-              <li>Implemented the persistence layer with Hibernate (JPA).</li>
-            </ul>
-          </div>
-
-          <div class="client">
-            <div class="job-head">
-              <h4>The Well Fund: insurance document collection</h4>
-            </div>
-            <ul>
-              <li>Built REST APIs for a digital platform that collects documents for insurance applications.</li>
-              <li>Worked in a monolithic Spring Boot application on Java 14 and Java 17.</li>
-              <li>Mapped entities and queries with Hibernate (JPA).</li>
-            </ul>
-          </div>
+          <img src="assets/sharvari-portrait.jpg" width="640" height="800" loading="lazy" alt="">
         </div>
       </div>
     </section>
 
-    <section id="skills" class="section">
+    <section id="contact" class="section">
       <div class="wrap">
-        <h2>Skills</h2>
-        <dl class="skills">
-          <div><dt>Languages</dt><dd>Java 11–21, SQL</dd></div>
-          <div><dt>Frameworks</dt><dd>Spring Boot 3, Spring Security, Spring Data JPA, Hibernate 6, Spring Cloud Gateway</dd></div>
-          <div><dt>Architecture</dt><dd>Microservices, event-driven design, multi-tenancy, REST and OpenAPI, asynchronous processing</dd></div>
-          <div><dt>Security</dt><dd>Keycloak, OAuth2 / OIDC, JWT, role-based access control</dd></div>
-          <div><dt>Messaging</dt><dd>RabbitMQ, AWS SQS</dd></div>
-          <div><dt>Cloud and DevOps</dt><dd>AWS (EC2, ECS, S3, RDS, SES, SQS, Lambda), Docker, Jenkins, GitHub Actions, CI/CD</dd></div>
-          <div><dt>Databases</dt><dd>PostgreSQL, MySQL, MongoDB, Flyway, indexing and query tuning</dd></div>
-          <div><dt>Testing</dt><dd>JUnit 5, Mockito, Testcontainers, Postman</dd></div>
-          <div><dt>Integrations</dt><dd>Twilio, RingCentral, Stripe, Firebase, Waystar</dd></div>
-        </dl>
-      </div>
-    </section>
+        <div class="section-head reveal">
+          <h2>Contact Me</h2>
+          <p>Get in touch</p>
+        </div>
 
-    <section id="education" class="section alt">
-      <div class="wrap two-col">
-        <div>
-          <h2>Education</h2>
-          <ul class="plain">
-            <li><strong>M.Sc. Physics</strong>, Savitribai Phule Pune University, 2022</li>
-            <li><strong>B.Sc. Physics</strong>, Modern College of Arts, Science and Commerce, Pune, 2020</li>
+        <div class="contact-grid">
+          <ul class="contact-info reveal">
+            <li>
+              <span class="ci-icon"><svg class="ic"><use href="#i-mail"/></svg></span>
+              <div><strong>Email</strong><a href="mailto:sharvariotari99@gmail.com">sharvariotari99@gmail.com</a></div>
+            </li>
+            <li>
+              <span class="ci-icon"><svg class="ic"><use href="#i-linkedin"/></svg></span>
+              <div><strong>LinkedIn</strong><a href="https://www.linkedin.com/in/sharvari-otari-159a46200/" rel="noopener">sharvari-otari</a></div>
+            </li>
+            <li>
+              <span class="ci-icon"><svg class="ic"><use href="#i-github"/></svg></span>
+              <div><strong>GitHub</strong><a href="https://github.com/sharvariotari99" rel="noopener">sharvariotari99</a></div>
+            </li>
+            <li>
+              <span class="ci-icon"><svg class="ic"><use href="#i-pin"/></svg></span>
+              <div><strong>Location</strong><span>Mississauga, Ontario, Canada</span></div>
+            </li>
           </ul>
-        </div>
-        <div>
-          <h2>Certifications</h2>
-          <ul class="plain">
-            <li>Certified Java Full Stack Developer, The Kiran Academy</li>
-            <li>SQL (Intermediate), HackerRank</li>
-            <li>Java Skill Assessment, LinkedIn</li>
-          </ul>
-        </div>
-      </div>
-    </section>
 
-    <section id="contact" class="section contact">
-      <div class="wrap">
-        <h2>Let's talk</h2>
-        <p>I'm looking for a backend Java role building Spring Boot microservices and REST APIs on AWS.</p>
-        <div class="actions">
-          <a class="btn primary" href="mailto:sharvariotari99@gmail.com">sharvariotari99@gmail.com</a>
-          <a class="btn" href="https://www.linkedin.com/in/sharvari-otari-159a46200/" rel="noopener">LinkedIn</a>
-          <a class="btn" href="assets/Sharvari_Otari_Resume.pdf" download>Resume (PDF)</a>
+          <form class="contact-form reveal" id="contact-form">
+            <div class="row">
+              <label><span>Name</span><input name="name" type="text" autocomplete="name" required></label>
+              <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+            </div>
+            <label><span>Subject</span><input name="subject" type="text"></label>
+            <label><span>Message</span><textarea name="message" rows="6" required></textarea></label>
+            <button class="btn primary" type="submit">Send message <svg class="ic"><use href="#i-send"/></svg></button>
+            <p class="form-note">Opens your email app with the message ready to send.</p>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="wrap">© 2026 Sharvari Otari</div>
+    <div class="wrap footer-grid">
+      <div>
+        <p class="f-name">Sharvari Otari</p>
+        <p>Senior Software Engineer · Java Backend</p>
+      </div>
+      <div>
+        <p class="f-head">Explore</p>
+        <a href="#projects">Projects</a>
+        <a href="#journey">Experience</a>
+        <a href="assets/Sharvari_Otari_Resume.pdf" download>Resume</a>
+      </div>
+      <div>
+        <p class="f-head">Social</p>
+        <div class="f-social">
+          <a href="https://www.linkedin.com/in/sharvari-otari-159a46200/" rel="noopener" aria-label="LinkedIn"><svg class="ic"><use href="#i-linkedin"/></svg></a>
+          <a href="https://github.com/sharvariotari99" rel="noopener" aria-label="GitHub"><svg class="ic"><use href="#i-github"/></svg></a>
+          <a href="mailto:sharvariotari99@gmail.com" aria-label="Email"><svg class="ic"><use href="#i-mail"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap copy">© 2026 Sharvari Otari. All rights reserved.</div>
   </footer>
+
+  <a class="to-top" href="#top" aria-label="Back to top"><svg class="ic"><use href="#i-up"/></svg></a>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
